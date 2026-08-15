@@ -1,6 +1,7 @@
-const { app, BrowserWindow, ipcMain, session, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, session } = require('electron');
 const path = require('path')
 const fs   = require('fs')
+const { buildMenu, restoreZoom } = require('./menu')
 
 function fixIndexHtml() {
   const htmlPath = path.join(__dirname, 'src/index.html');
@@ -40,7 +41,8 @@ app.on('ready', () => {
     }
   });
 
-  Menu.setApplicationMenu(null);
+  buildMenu(mainWindow);
+  restoreZoom(mainWindow);
   mainWindow.loadFile((__dirname, 'src/index.html'));
   mainWindow.maximize()
   mainWindow.show()

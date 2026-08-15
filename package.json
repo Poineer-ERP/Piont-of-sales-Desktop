@@ -26,6 +26,7 @@
     "files": [
       "src/**/*",
       "index.js",
+      "menu.js",
       "preload.js",
       "package.json"
     ],
