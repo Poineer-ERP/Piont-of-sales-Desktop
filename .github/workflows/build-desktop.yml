@@ -1,11 +1,9 @@
 name: Build Desktop App
 
 on:
-  push:
-    branches:
-      - main
-  repository_dispatch:
-    types: [frontend-updated]
+  # Manual only: run from GitHub -> Actions -> Build Desktop App -> Run workflow.
+  # Pushes here and `frontend-updated` dispatches from the POS repos no longer
+  # start a build or publish a release.
   workflow_dispatch:
 
 jobs:
